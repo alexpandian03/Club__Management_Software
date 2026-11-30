@@ -101,43 +101,6 @@ export const publicEnquiryLimiter = rateLimit({
 });
 
 /**
- * Forgot Password Rate Limiter (Per IP: 5 per 15 minutes)
- */
-export const forgotPasswordIpLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: isTest ? 100 : 5,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    error: {
-      code: 'TOO_MANY_REQUESTS',
-      message: 'Too many password reset requests from this IP. Please try again later.'
-    }
-  }
-});
-
-/**
- * Forgot Password Rate Limiter (Per Email: 3 per hour)
- */
-export const forgotPasswordEmailLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 3,
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req) => {
-    return req.body?.email?.toLowerCase()?.trim() || req.ip || 'unknown_email';
-  },
-  message: {
-    success: false,
-    error: {
-      code: 'TOO_MANY_REQUESTS',
-      message: 'Too many password reset requests for this email. Please try again after 1 hour.'
-    }
-  }
-});
-
-/**
  * Resend Receipt Email Rate Limiter (5 requests per 15 minutes per user/IP)
  */
 export const resendReceiptLimiter = rateLimit({

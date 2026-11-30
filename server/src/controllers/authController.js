@@ -3,10 +3,7 @@ import {
   rotateRefreshToken,
   logoutUser,
   changePassword,
-  resetUserPassword,
-  requestPasswordReset,
-  validateResetToken,
-  resetPasswordWithToken
+  resetUserPassword
 } from '../dal/services/authService.js';
 import { getRolePermissions } from '../dal/services/roleService.js';
 import { getRefreshTokenCookieOptions, getClearCookieOptions } from '../utils/tokenHelper.js';
@@ -126,46 +123,6 @@ export const handleResetPassword = async (req, res, next) => {
     return res.status(200).json({
       success: true,
       message: 'Password reset. User sessions revoked.'
-    });
-  } catch (err) {
-    next(err);
-  }
-};
-
-export const handleForgotPassword = async (req, res, next) => {
-  try {
-    await requestPasswordReset(req.body.email);
-
-    return res.status(200).json({
-      success: true,
-      message: 'Password reset link sent. It expires in 30 minutes.'
-    });
-  } catch (err) {
-    next(err);
-  }
-};
-
-export const handleValidateResetToken = async (req, res, next) => {
-  try {
-    const result = await validateResetToken(req.body.token);
-
-    return res.status(200).json({
-      success: true,
-      data: result
-    });
-  } catch (err) {
-    next(err);
-  }
-};
-
-export const handleResetPasswordWithToken = async (req, res, next) => {
-  try {
-    const { token, newPassword } = req.body;
-    await resetPasswordWithToken({ token, newPassword });
-
-    return res.status(200).json({
-      success: true,
-      message: 'Password has been reset successfully. Please sign in with your new password.'
     });
   } catch (err) {
     next(err);

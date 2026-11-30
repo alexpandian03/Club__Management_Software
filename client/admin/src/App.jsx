@@ -5,8 +5,6 @@ import RequirePermission from './components/guards/RequirePermission.jsx';
 import AdminLayout from './components/layout/AdminLayout.jsx';
 
 import LoginPage from './pages/LoginPage.jsx';
-import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx';
-import ResetPasswordPage from './pages/ResetPasswordPage.jsx';
 import UnsubscribePage from './pages/UnsubscribePage.jsx';
 import ChangePasswordPage from './pages/ChangePasswordPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
@@ -33,9 +31,6 @@ export const App = () => {
     <Routes>
       {/* Public Auth Routes */}
       <Route path="/admin/login" element={<LoginPage />} />
-      <Route path="/admin/forgot-password" element={<ForgotPasswordPage />} />
-      <Route path="/admin/reset-password" element={<ResetPasswordPage />} />
-      <Route path="/admin/reset-password/:token" element={<ResetPasswordPage />} />
       <Route path="/unsubscribe" element={<UnsubscribePage />} />
 
       {/* Mandatory Password Change Route (accessible when mustChangePassword is true) */}

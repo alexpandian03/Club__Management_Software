@@ -16,5 +16,4 @@ export { default as DynamicPage } from './DynamicPage.js';
 export { default as NewsArticle } from './NewsArticle.js';
 export { default as Enquiry } from './Enquiry.js';
 export { default as EmailLog } from './EmailLog.js';
-export { default as PasswordResetToken } from './PasswordResetToken.js';
 export { default as ReminderLog } from './ReminderLog.js';

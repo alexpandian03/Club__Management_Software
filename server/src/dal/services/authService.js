@@ -1,4 +1,3 @@
-import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import { findUserByEmail, findUserById } from '../repositories/userRepository.js';
 import {
@@ -10,15 +9,7 @@ import {
   findRotatedRefreshTokenByHash,
   deleteRotatedRefreshTokenByHash
 } from '../repositories/tokenRepository.js';
-import {
-  invalidateUnusedResetTokensForUser,
-  createPasswordResetToken,
-  findPasswordResetTokenByHash,
-  markPasswordResetTokenUsedAtomically
-} from '../repositories/passwordResetTokenRepository.js';
-import { sendEmailNow } from '../../services/notificationService.js';
 import { logger } from '../../utils/logger.js';
-import { getAdminBaseUrl } from '../../utils/urlHelper.js';
 import {
   generateRefreshToken,
   hashRefreshToken,
@@ -315,157 +306,6 @@ export const resetUserPassword = async ({ targetUserId, password, temporaryPassw
 
   // Revoke all existing sessions for the target user
   await deleteAllRefreshTokensForUser(targetUserId);
-
-  return true;
-};
-
-const PASSWORD_RESET_TTL_MS = 30 * 60 * 1000; // 30 minutes
-
-/**
- * Self-service forgot-password request:
- * Verifies an active admin account exists for the trimmed, case-insensitive email (404 if not),
- * generates a 30-minute single-use token, invalidates earlier unused tokens, and sends the reset email.
- * Throws 500 if email delivery fails.
- */
-export const requestPasswordReset = async (email) => {
-  const user = await findUserByEmail(email);
-
-  if (!user || !user.isActive) {
-    const notFoundErr = new Error('No admin account found with this email');
-    notFoundErr.status = 404;
-    notFoundErr.code = 'EMAIL_NOT_FOUND';
-    throw notFoundErr;
-  }
-
-  // Invalidate any earlier unused reset tokens for this user
-  await invalidateUnusedResetTokensForUser(user._id);
-
-  // Generate 32-byte random hex token and store SHA-256 hash with server pepper
-  const rawToken = crypto.randomBytes(32).toString('hex');
-  const tokenHash = hashRefreshToken(rawToken);
-  const expiresAt = new Date(Date.now() + PASSWORD_RESET_TTL_MS);
-
-  await createPasswordResetToken({
-    userId: user._id,
-    tokenHash,
-    expiresAt
-  });
-
-  const clientUrl = getAdminBaseUrl();
-  const resetUrlBase = `${clientUrl}/admin/reset-password`;
-  const resetLink = `${resetUrlBase}?token=${rawToken}`;
-
-  logger.info({ resetUrlBase }, 'Generated password reset URL');
-
-  try {
-    await sendEmailNow({
-      type: 'PASSWORD_RESET',
-      to: user.email,
-      recipientUserId: user._id,
-      recipientMemberId: user.memberId || null,
-      templateData: {
-        resetLink,
-        expiresMinutes: 30
-      }
-    });
-  } catch {
-    await invalidateUnusedResetTokensForUser(user._id);
-    const sendErr = new Error('Could not send email. Please try again.');
-    sendErr.status = 500;
-    sendErr.code = 'EMAIL_SEND_FAILED';
-    throw sendErr;
-  }
-
-  return true;
-};
-
-/**
- * Validates a password reset token without consuming it (safe for StrictMode double-effects).
- * Logs validation outcome server-side without ever logging the raw token or hash.
- */
-export const validateResetToken = async (token) => {
-  const invalidTokenError = new Error('Reset link is invalid or has expired.');
-  invalidTokenError.status = 400;
-  invalidTokenError.code = 'INVALID_RESET_TOKEN';
-
-  if (!token || typeof token !== 'string' || !token.trim()) {
-    logger.warn({ tokenReceived: false, tokenFound: false, reason: 'missing_token' }, 'Reset token validation failed');
-    throw invalidTokenError;
-  }
-
-  const tokenHash = hashRefreshToken(token.trim());
-  const tokenDoc = await findPasswordResetTokenByHash(tokenHash);
-
-  if (!tokenDoc) {
-    logger.warn({ tokenReceived: true, tokenFound: false, reason: 'not_found' }, 'Reset token validation failed');
-    throw invalidTokenError;
-  }
-
-  if (tokenDoc.usedAt) {
-    logger.warn({ tokenReceived: true, tokenFound: true, reason: 'already_used' }, 'Reset token validation failed');
-    throw invalidTokenError;
-  }
-
-  if (new Date(tokenDoc.expiresAt) <= new Date()) {
-    logger.warn({ tokenReceived: true, tokenFound: true, reason: 'expired' }, 'Reset token validation failed');
-    throw invalidTokenError;
-  }
-
-  const user = await findUserById(tokenDoc.userId, false);
-  if (!user || !user.isActive) {
-    logger.warn({ tokenReceived: true, tokenFound: true, reason: 'user_inactive' }, 'Reset token validation failed');
-    throw invalidTokenError;
-  }
-
-  logger.info({ tokenReceived: true, tokenFound: true, reason: 'valid' }, 'Reset token validated');
-  return { valid: true };
-};
-
-/**
- * Completes self-service password reset using a single-use token.
- * Marks token used atomically, updates password, clears lockouts,
- * revokes all refresh token sessions, and does NOT log the user in.
- */
-export const resetPasswordWithToken = async ({ token, newPassword }) => {
-  const invalidTokenError = new Error('Reset link is invalid or has expired.');
-  invalidTokenError.status = 400;
-  invalidTokenError.code = 'INVALID_RESET_TOKEN';
-
-  if (!token || typeof token !== 'string' || !token.trim()) {
-    logger.warn({ tokenReceived: false, tokenFound: false, reason: 'missing_token' }, 'Password reset rejected');
-    throw invalidTokenError;
-  }
-
-  const tokenHash = hashRefreshToken(token.trim());
-  const tokenDoc = await markPasswordResetTokenUsedAtomically(tokenHash);
-
-  if (!tokenDoc) {
-    const existingDoc = await findPasswordResetTokenByHash(tokenHash);
-    const reason = !existingDoc
-      ? 'not_found'
-      : existingDoc.usedAt
-      ? 'already_used'
-      : 'expired';
-    logger.warn({ tokenReceived: true, tokenFound: Boolean(existingDoc), reason }, 'Password reset rejected');
-    throw invalidTokenError;
-  }
-
-  const user = await findUserById(tokenDoc.userId, true);
-  if (!user || !user.isActive) {
-    throw invalidTokenError;
-  }
-
-  const salt = await bcrypt.genSalt(12);
-  const passwordHash = await bcrypt.hash(newPassword, salt);
-
-  user.passwordHash = passwordHash;
-  user.mustChangePassword = false;
-  user.failedLoginAttempts = 0;
-  user.lockoutUntil = null;
-  await user.save();
-
-  // Revoke all active refresh tokens across all devices
-  await deleteAllRefreshTokensForUser(user._id);
 
   return true;
 };

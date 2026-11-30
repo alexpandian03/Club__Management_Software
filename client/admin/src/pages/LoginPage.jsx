@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Shield, Eye, EyeOff, AlertTriangle, Info } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import Button from '../components/common/Button.jsx';
@@ -165,15 +165,6 @@ export const LoginPage = () => {
                 }
               />
             </FormField>
-
-            <div className="flex items-center justify-end">
-              <Link
-                to="/admin/forgot-password"
-                className="text-xs font-medium text-slate-700 underline hover:text-slate-900"
-              >
-                Forgot password?
-              </Link>
-            </div>
 
             <Button
               type="submit"

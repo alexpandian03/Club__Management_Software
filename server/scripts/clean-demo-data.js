@@ -17,7 +17,6 @@ import {
   Enquiry,
   EmailLog,
   ReminderLog,
-  PasswordResetToken,
   RefreshToken,
   RotatedRefreshToken
 } from '../src/models/index.js';
@@ -58,7 +57,6 @@ export const cleanDemoData = async () => {
     enquiriesRes,
     emailLogsRes,
     reminderLogsRes,
-    resetTokensRes,
     refreshTokensRes,
     rotatedTokensRes
   ] = await Promise.all([
@@ -75,7 +73,6 @@ export const cleanDemoData = async () => {
     Enquiry.deleteMany({}),
     EmailLog.deleteMany({}),
     ReminderLog.deleteMany({}),
-    PasswordResetToken.deleteMany({}),
     RefreshToken.deleteMany({ userId: { $nin: superAdmins.map((u) => u._id) } }),
     RotatedRefreshToken.deleteMany({ userId: { $nin: superAdmins.map((u) => u._id) } })
   ]);
@@ -96,7 +93,6 @@ export const cleanDemoData = async () => {
       enquiries: enquiriesRes.deletedCount || 0,
       emailLogs: emailLogsRes.deletedCount || 0,
       reminderLogs: reminderLogsRes.deletedCount || 0,
-      passwordResetTokens: resetTokensRes.deletedCount || 0,
       refreshTokens: refreshTokensRes.deletedCount || 0,
       rotatedRefreshTokens: rotatedTokensRes.deletedCount || 0
     }
