@@ -1,0 +1,29 @@
+{
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "rules": {},
+  "overrides": [
+    {
+      "files": ["server/src/controllers/**/*.js"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/models/*", "../models/*", "./models/*", "**/models"],
+                "message": "Controllers must NEVER import Mongoose models directly. Access database operations strictly via DAL (services and repositories)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

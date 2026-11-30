@@ -1,0 +1,48 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "dev:mem": "node scripts/dev-memory-server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "seed": "node scripts/seed.js",
+    "reset-admin": "node scripts/reset-admin.js",
+    "reconcile": "node scripts/reconcile.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^1.41.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.2.0",
+    "file-type": "^19.0.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.3.2",
+    "multer": "2.5.0",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.1",
+    "pdfkit": "0.21.0",
+    "pino": "^8.20.0",
+    "pino-http": "^9.0.0",
+    "pptxgenjs": "4.0.1",
+    "sanitize-html": "^2.13.0",
+    "zod": "^3.23.4"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^9.1.8",
+    "pdf-parse": "2.4.5",
+    "pino-pretty": "^11.0.0",
+    "supertest": "^6.3.4",
+    "vitest": "^1.5.2"
+  }
+}

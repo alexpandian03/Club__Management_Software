@@ -1,0 +1,30 @@
+{
+  "name": "club-management-software",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Centralized Club Management Software for service clubs",
+  "workspaces": [
+    "server",
+    "client/admin",
+    "client/website"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=server",
+    "build": "npm run build --workspace=client/admin && npm run build --workspace=client/website",
+    "build:admin": "npm run build --workspace=client/admin",
+    "build:website": "npm run build --workspace=client/website",
+    "dev": "npm run dev --workspace=server",
+    "test": "npm run test --workspace=server",
+    "lint": "eslint .",
+    "seed": "npm run seed --workspace=server",
+    "reset-admin": "npm run reset-admin --workspace=server",
+    "clean-demo": "node server/scripts/clean-demo-data.js",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:server:mem": "npm run dev:mem --workspace=server",
+    "dev:admin": "npm run dev --workspace=client/admin",
+    "dev:website": "npm run dev --workspace=client/website"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}

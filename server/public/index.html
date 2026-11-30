@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Management Software - Project Workflow Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">★</div>
+        <div>
+          <div class="brand-title">Club Management Platform</div>
+          <div class="brand-subtitle">Rotary & Lions Type Civic Leadership Software</div>
+        </div>
+      </div>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        <span>Core Systems Active</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    <!-- Motto & Mission Hero -->
+    <section class="motto-card">
+      <div class="motto-tag">Project Motto & Mission</div>
+      <h1 class="motto-title">Service Above Self • We Serve</h1>
+      <p class="motto-description">
+        A centralized, high-integrity digital operating system designed for civic service clubs. 
+        Engineered for absolute financial immutability, zero-leakage public transparency, and streamlined administrative governance.
+      </p>
+
+      <div class="metrics-bar">
+        <div class="metric-item">
+          <span class="metric-value" id="club-name">Service Club of Greater Heritage</span>
+          <span class="metric-label">Club Profile (Singleton)</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value" id="fiscal-year">FY 2026</span>
+          <span class="metric-label">Fiscal Period (Asia/Kolkata)</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value" id="receipt-preview">REC-2026-00001</span>
+          <span class="metric-label">Atomic Receipt Sequence</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">13 Modules</span>
+          <span class="metric-label">Functional Baseline</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Stage Core Workflow -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Core System Architecture & Workflow</h2>
+        <span class="section-subtitle">5 Core Operational Pillars</span>
+      </div>
+
+      <div class="workflow-grid">
+        <!-- Stage 1 -->
+        <div class="workflow-card">
+          <div>
+            <div class="workflow-header">
+              <div class="workflow-step-num">1</div>
+              <div class="workflow-name">Identity & Access (RBAC)</div>
+            </div>
+            <p class="workflow-body">Multi-tiered role authorization protecting administrative operations and audit trails.</p>
+            <ul class="workflow-points">
+              <li>Super Admin (Wildcard <code>*</code>)</li>
+              <li>4 Specialized Functional Roles</li>
+              <li>Combined Account & IP Lockout Guard</li>
+              <li>Stateless JWT + HttpOnly Cookies</li>
+            </ul>
+          </div>
+          <span class="workflow-badge ready">Database Layer Verified</span>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="workflow-card">
+          <div>
+            <div class="workflow-header">
+              <div class="workflow-step-num">2</div>
+              <div class="workflow-name">Membership Governance</div>
+            </div>
+            <p class="workflow-body">Single lifecycle state tracking, family records, and custom classification fields.</p>
+            <ul class="workflow-points">
+              <li>Offline members supported (Partial Email Index)</li>
+              <li>Zero PII leakage on public directories</li>
+              <li>Deactivation audit trail & reason tracking</li>
+            </ul>
+          </div>
+          <span class="workflow-badge ready">Schemas & DAL Verified</span>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="workflow-card">
+          <div>
+            <div class="workflow-header">
+              <div class="workflow-step-num">3</div>
+              <div class="workflow-name">Dues & Financial Invariants</div>
+            </div>
+            <p class="workflow-body">State-machine subscription balance computation and atomic overpayment protection.</p>
+            <ul class="workflow-points">
+              <li>100% strictly positive integer paise (₹ 1 = 100 paise)</li>
+              <li>Dynamic status: Pending → Partial → Active → Expired</li>
+              <li>Overpayment rejection ($lte balance)</li>
+            </ul>
+          </div>
+          <span class="workflow-badge ready">Accounting Rules Enforced</span>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="workflow-card">
+          <div>
+            <div class="workflow-header">
+              <div class="workflow-step-num">4</div>
+              <div class="workflow-name">Receipts & Reversals</div>
+            </div>
+            <p class="workflow-body">Atomic sequence numbering and strictly immutable accounting ledger records.</p>
+            <ul class="workflow-points">
+              <li>Sequential Receipts (<code>REC-2026-00001</code>)</li>
+              <li>Reversal Vouchers (<code>REV-2026-00001</code>)</li>
+              <li>Mongoose pre-hooks blocking update & delete</li>
+            </ul>
+          </div>
+          <span class="workflow-badge ready">Immutability Guards Active</span>
+        </div>
+
+        <!-- Stage 5 -->
+        <div class="workflow-card">
+          <div>
+            <div class="workflow-header">
+              <div class="workflow-step-num">5</div>
+              <div class="workflow-name">Service Projects & Public Site</div>
+            </div>
+            <p class="workflow-body">Public civic engagement with real-time write-through cache invalidation.</p>
+            <ul class="workflow-points">
+              <li>Community Projects & Beneficiary tracking</li>
+              <li>Meeting calendars & minutes</li>
+              <li>Server-side TipTap HTML sanitization</li>
+            </ul>
+          </div>
+          <span class="workflow-badge ready">Public Whitelists Configured</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Sandbox -->
+    <section class="sandbox-card">
+      <div class="section-header">
+        <h2 class="section-title">Live API & Workflow Sandbox</h2>
+        <span class="section-subtitle">Real-Time Endpoint Inspector</span>
+      </div>
+
+      <div class="button-group">
+        <button id="btn-health" class="btn">
+          <span>🩺</span> Ping Health API (/api/v1/health)
+        </button>
+        <button id="btn-settings" class="btn btn-secondary">
+          <span>🏛</span> Fetch Public Settings (/public/settings)
+        </button>
+        <button id="btn-workflow" class="btn btn-accent">
+          <span>⚙</span> Inspect Full System Workflow (/public/workflow)
+        </button>
+        <button id="btn-error-test" class="btn btn-secondary">
+          <span>⚠️</span> Test Error Envelope (404)
+        </button>
+      </div>
+
+      <div class="console-container">
+        <div class="console-header">
+          <span id="console-endpoint">Ready. Click any button above to inspect live output.</span>
+          <span id="console-status">Status: IDLE</span>
+        </div>
+        <pre id="console-output" class="console-output">// Output will render here formatted in real-time JSON...</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Club Management Software • Enterprise MERN Platform • Single-Club Architecture</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
